@@ -634,3 +634,39 @@ code {
 .axon-about-card li + li {
   margin-top: 8px;
 }
+
+/* AXON-ABOUT-ORDER-FIX */
+
+#about-website,
+.axon-about-section {
+  position: relative;
+  z-index: 2;
+  background: #060505;
+  clear: both;
+}
+.axon-about-section + * {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* AXON-BOTTOM-LAYOUT-FIX */
+#about-website,
+.axon-about-section {
+  position: relative;
+  z-index: 3;
+  background: #060505;
+  clear: both;
+  margin-top: 24px;
+}
+.axon-bottom-bar {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 24px 28px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.axon-bottom-bar a {
+  margin-left: auto;
+}
