@@ -584,3 +584,53 @@ code {
   .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
   .pill-nav { padding: 8px 12px 8px 16px; margin-bottom: 24px; }
 }
+
+
+.axon-about-section {
+  background: #060505;
+  color: #F2ECE1;
+  border-top: 1px solid rgba(242, 236, 225, 0.16);
+  padding: 56px 24px;
+}
+.axon-about-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.axon-about-kicker {
+  color: #E0222D;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.axon-about-title {
+  color: #F2ECE1;
+  font-size: 28px;
+  line-height: 1.25;
+  margin: 0 0 28px;
+}
+.axon-about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.axon-about-card {
+  border: 1px solid rgba(242, 236, 225, 0.18);
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.axon-about-card h3 {
+  color: #F2ECE1;
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+.axon-about-card ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.65;
+  color: rgba(242, 236, 225, 0.9);
+}
+.axon-about-card li + li {
+  margin-top: 8px;
+}
