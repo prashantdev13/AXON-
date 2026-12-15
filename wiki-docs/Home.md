@@ -4,7 +4,7 @@ Modular B2B workflow and execution HUD featuring a `#060505` (Black), `#F2ECE1` 
 
 ## Positioning
 - **Startup Vision:** Streamline B2B task routing, payload checks, and multi-step execution logs with a clean operator interface.
-- **Internship & Engineering Scope:** Demonstrates end-to-end UI flow, local API integration (`http://127.0.0.1:8088`), Git/GitHub CLI (`gh`) automation, and modular project organization.
+- **Internship & Engineering Scope:** Demonstrates end-to-end UI flow, local API integration (``127.0.0.1` port `8088` (local machine only)`), Git/GitHub CLI (`gh`) automation, and modular project organization.
 
 ## Architecture
 - **Planner:** Breaks down B2B tasks and sets execution context.
@@ -17,3 +17,4 @@ Modular B2B workflow and execution HUD featuring a `#060505` (Black), `#F2ECE1` 
 - [[Home]]
 - [[Agentic-Workflow]]
 - [[Roadmap]]
+
