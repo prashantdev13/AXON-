@@ -15,13 +15,23 @@
 
   <header class="pill-nav">
     <a href="#top" class="logo">AX.</a>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Primary">
       <a href="#agent-stage">AGENT FLOW</a>
       <a href="#manifesto">MANIFESTO</a>
       <a href="#stack">STACK</a>
     </nav>
-    <button id="runAgentBtn" class="btn-fire">Run Agent →</button>
+    <div class="nav-right">
+      <button id="runAgentBtn" class="btn-fire">Run Agent →</button>
+      <button id="menuToggleBtn" class="menu-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+    </div>
   </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" hidden>
+    <a href="#agent-stage" class="drawer-link">AGENT FLOW</a>
+    <a href="#manifesto" class="drawer-link">MANIFESTO</a>
+    <a href="#stack" class="drawer-link">STACK</a>
+    <button id="runAgentDrawerBtn" class="btn-fire">Trigger Agent Loop →</button>
+  </div>
 
   <main id="top" class="wrap">
     <section class="hero">
@@ -128,17 +138,17 @@
       </div>
 
       <div class="cards-3">
-        <article class="b-card" data-detail="Frontend HUD: index.html, src/style.css, and src/app.js orchestrate UI state, clocks, and agent workflow logs.">
+        <article class="b-card" tabindex="0" data-detail="Frontend HUD: index.html, src/style.css, and src/app.js orchestrate UI state, clocks, mobile drawer, and agent workflow logs.">
           <span class="idx">01</span>
           <h3>Frontend HUD</h3>
           <p><code>index.html</code>, <code>src/style.css</code>, and <code>src/app.js</code> for live workflow states.</p>
         </article>
-        <article class="b-card" data-detail="Python & PHP: backend/python/app.py serves local HTTP/JSON endpoints while backend/php/api.php handles PHP API responses.">
+        <article class="b-card" tabindex="0" data-detail="Python & PHP: backend/python/app.py serves local HTTP/JSON endpoints (:8088) while backend/php/api.php handles PHP JSON requests.">
           <span class="idx">02</span>
           <h3>Python &amp; PHP</h3>
           <p><code>backend/python/app.py</code> and <code>backend/php/api.php</code> for endpoints and payload handling.</p>
         </article>
-        <article class="b-card" data-detail="Java Core: backend/java/AxonCore.java provides structured core service initialization and execution.">
+        <article class="b-card" tabindex="0" data-detail="Java Core: backend/java/AxonCore.java provides structured core service execution and task routing output.">
           <span class="idx">03</span>
           <h3>Java Core</h3>
           <p><code>backend/java/AxonCore.java</code> for structured core service logic.</p>
