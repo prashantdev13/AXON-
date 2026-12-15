@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXON — Agentic B2B Core</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <div class="bg-word" aria-hidden="true">AXON</div>
+  <div class="red-glow" aria-hidden="true"></div>
+
+  <header class="pill-nav">
+    <a href="#top" class="logo">AX.</a>
+    <nav class="nav-links">
+      <a href="#agent-stage">AGENT FLOW</a>
+      <a href="#manifesto">MANIFESTO</a>
+      <a href="#stack">STACK</a>
+    </nav>
+    <button id="runAgentBtn" class="btn-fire">Run Agent →</button>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="meta-row">
+        <span>01 // AUTONOMOUS INFRASTRUCTURE</span>
+        <span id="liveClock">00:00 IST</span>
+      </div>
+
+      <p class="eyebrow">B2B MULTI-LANGUAGE AGENT SYSTEM</p>
+      <h1 class="hero-title">
+        BUILT TO <span class="serif-accent">think,</span><br />
+        ROUTE &amp; SHIP.
+      </h1>
+      <p class="hero-sub">
+        Minimalist B2B core pairing a sharp editorial interface with Python, PHP, and Java execution modules.
+      </p>
+
+      <div class="prompt-bar">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Type an agent task (e.g., Route B2B invoice check across Python, PHP & Java)..."
+          autocomplete="off"
+        />
+        <button id="runAgentHeroBtn" class="btn-fire">Trigger Agent Loop →</button>
+      </div>
+
+      <div class="presets">
+        <button class="chip-btn" data-task="Sync B2B request payload via Python & PHP">Sync B2B Payload</button>
+        <button class="chip-btn" data-task="Verify Java core service health & audit log">Verify Java Core</button>
+        <button class="chip-btn" data-task="Run full multi-language pipeline diagnostic">Full Diagnostic</button>
+      </div>
+    </section>
+
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AXON B2B</span><i>•</i>
+        <span>AGENTIC ROUTING</span><i>•</i>
+        <span>PYTHON WORKER</span><i>•</i>
+        <span>PHP GATEWAY</span><i>•</i>
+        <span>JAVA CORE</span><i>•</i>
+        <span>AXON B2B</span><i>•</i>
+        <span>AGENTIC ROUTING</span><i>•</i>
+        <span>PYTHON WORKER</span><i>•</i>
+        <span>PHP GATEWAY</span><i>•</i>
+        <span>JAVA CORE</span><i>•</i>
+      </div>
+    </div>
+
+    <section id="agent-stage" class="stage-panel reveal">
+      <div class="sec-head">
+        <span><i class="dot-fire"></i> 02 / LIVE AGENT PIPELINE</span>
+        <span id="agentStatus" class="mono-tag">STANDBY</span>
+      </div>
+
+      <div class="flow-grid">
+        <div class="flow-card" data-step="0">
+          <span class="step-num">01</span>
+          <strong>PLANNER</strong>
+          <small>Splits B2B task &amp; sets context</small>
+        </div>
+        <div class="flow-card" data-step="1">
+          <span class="step-num">02</span>
+          <strong>PYTHON</strong>
+          <small>backend/python/app.py</small>
+        </div>
+        <div class="flow-card" data-step="2">
+          <span class="step-num">03</span>
+          <strong>PHP</strong>
+          <small>backend/php/api.php</small>
+        </div>
+        <div class="flow-card" data-step="3">
+          <span class="step-num">04</span>
+          <strong>JAVA CORE</strong>
+          <small>backend/java/AxonCore.java</small>
+        </div>
+      </div>
+
+      <div class="log-box">
+        <div class="log-top">
+          <span>EXECUTION STREAM</span>
+          <button id="resetBtn" class="mini-btn">Reset</button>
+        </div>
+        <ul id="logList">
+          <li><span class="tag">[READY]</span> Axon pipeline standing by. Enter a task or hit "Run Agent".</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="manifesto" class="manifesto reveal">
+      <div class="sec-head">
+        <span><i class="dot-fire"></i> 03 / PHILOSOPHY</span>
+        <span>NO BLOAT. PURE EXECUTION.</span>
+      </div>
+      <p id="revealSentence" class="big-statement">
+        Real systems don't need noisy clutter—they need <em class="fire-serif">sharp structure</em>, fast feedback, and <em class="fire-serif">reliable modules</em> that work together.
+      </p>
+    </section>
+
+    <section id="stack" class="stack-sec reveal">
+      <div class="sec-head">
+        <span><i class="dot-fire"></i> 04 / MODULES</span>
+        <span>CLICK A CARD TO INSPECT</span>
+      </div>
+
+      <div class="cards-3">
+        <article class="b-card" data-detail="Frontend HUD: index.html, src/style.css, and src/app.js orchestrate UI state, clocks, and agent workflow logs.">
+          <span class="idx">01</span>
+          <h3>Frontend HUD</h3>
+          <p><code>index.html</code>, <code>src/style.css</code>, and <code>src/app.js</code> for live workflow states.</p>
+        </article>
+        <article class="b-card" data-detail="Python & PHP: backend/python/app.py serves local HTTP/JSON endpoints while backend/php/api.php handles PHP API responses.">
+          <span class="idx">02</span>
+          <h3>Python &amp; PHP</h3>
+          <p><code>backend/python/app.py</code> and <code>backend/php/api.php</code> for endpoints and payload handling.</p>
+        </article>
+        <article class="b-card" data-detail="Java Core: backend/java/AxonCore.java provides structured core service initialization and execution.">
+          <span class="idx">03</span>
+          <h3>Java Core</h3>
+          <p><code>backend/java/AxonCore.java</code> for structured core service logic.</p>
+        </article>
+      </div>
+
+      <p id="moduleInspector" class="inspector-note">
+        Select any module card above to view its role in Axon.
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="giant-foot">AXON</div>
+    <div class="foot-bottom">
+      <span>2026 AXON // B2B CORE</span>
+      <a href="#top" class="back-top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script src="src/app.js"></script>
+</body>
+</html>

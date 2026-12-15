@@ -1,0 +1,7 @@
+﻿# Ignore temporary & build files
+__pycache__/
+*.pyc
+*.class
+.env
+.DS_Store
+Thumbs.db
