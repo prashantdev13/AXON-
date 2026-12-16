@@ -1,184 +1,135 @@
-﻿// Live IST clock
-const clockEl = document.getElementById("liveClock");
-function updateClock() {
-  if (!clockEl) return;
-  const now = new Date().toLocaleTimeString("en-IN", {
-    timeZone: "Asia/Kolkata",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false
-  });
-  clockEl.textContent = `${now} IST`;
-}
-updateClock();
-setInterval(updateClock, 30000);
+﻿(function () {
+  const STORAGE_KEY = "axon_run_history_v1";
+  const WORKER_URL = "http://127.0.0.1:8088";
 
-// Mobile drawer toggle
-const menuBtn = document.getElementById("menuToggleBtn");
-const drawer = document.getElementById("mobileDrawer");
-function closeDrawer() {
-  if (!drawer || !menuBtn) return;
-  drawer.hidden = true;
-  menuBtn.setAttribute("aria-expanded", "false");
-}
-if (menuBtn && drawer) {
-  menuBtn.addEventListener("click", () => {
-    const next = drawer.hidden;
-    drawer.hidden = !next;
-    menuBtn.setAttribute("aria-expanded", String(next));
-  });
-  drawer.querySelectorAll(".drawer-link").forEach((a) => {
-    a.addEventListener("click", closeDrawer);
-  });
-}
+  const streamEl =
+    document.querySelector("[data-execution-stream]") ||
+    document.querySelector("#execution-stream") ||
+    Array.from(document.querySelectorAll("div, pre, code, section")).find((el) =>
+      (el.textContent || "").includes("Axon pipeline standing by")
+    );
 
-// Scroll reveal
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("show");
-        observer.unobserve(entry.target);
-      }
+  const taskInput =
+    document.querySelector('input[type="text"], textarea') || null;
+
+  const nowTime = () =>
+    new Date().toLocaleTimeString("en-GB", { hour12: false });
+
+  function getHistory() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function saveHistory(entry) {
+    const list = getHistory();
+    list.unshift(entry);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 15)));
+  }
+
+  function appendLog(line) {
+    if (!streamEl) return;
+    if (streamEl.tagName === "PRE" || streamEl.tagName === "CODE") {
+      streamEl.textContent = (streamEl.textContent + "\n" + line).trim();
+    } else {
+      const row = document.createElement("div");
+      row.textContent = line;
+      row.style.fontFamily = "monospace";
+      row.style.fontSize = "13px";
+      row.style.padding = "2px 0";
+      streamEl.appendChild(row);
+    }
+    streamEl.scrollTop = streamEl.scrollHeight;
+  }
+
+  function setStageState(stageKeyword, label) {
+    const cards = Array.from(document.querySelectorAll("div, article, li, section"));
+    const target = cards.find((el) => {
+      const t = (el.innerText || "").toUpperCase();
+      return t.includes(stageKeyword) && t.length < 220;
     });
-  },
-  { threshold: 0.1 }
-);
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    if (target) {
+      target.dataset.axonStatus = label;
+    }
+  }
 
-// Module card inspector (click + keyboard Enter/Space)
-const inspector = document.getElementById("moduleInspector");
-document.querySelectorAll(".b-card[data-detail]").forEach((card) => {
-  const showDetail = () => {
-    if (inspector) inspector.textContent = card.dataset.detail;
-  };
-  card.addEventListener("click", showDetail);
-  card.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
+  async function pingLocalWorker(taskName) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1200);
+    try {
+      const res = await fetch(`${WORKER_URL}/health`, { signal: controller.signal });
+      clearTimeout(timer);
+      return res.ok ? `WORKER_ONLINE (${taskName})` : `WORKER_HTTP_${res.status}`;
+    } catch {
+      clearTimeout(timer);
+      return "WORKER_OFFLINE_LOCAL_SIM";
+    }
+  }
+
+  async function runWorkflow(customTask) {
+    const task =
+      (customTask && customTask.trim()) ||
+      (taskInput && taskInput.value.trim()) ||
+      "Route B2B workflow check across Planner, Python, PHP & Java";
+
+    appendLog(`[${nowTime()}] [PLANNER] Task queued: "${task}"`);
+    setStageState("PLANNER", "ACTIVE");
+
+    const workerState = await pingLocalWorker(task);
+    appendLog(`[${nowTime()}] [PYTHON] backend/python/app.py -> ${workerState}`);
+    setStageState("PYTHON", "DONE");
+
+    appendLog(`[${nowTime()}] [PHP] backend/php/api.php -> Payload contract verified`);
+    setStageState("PHP", "DONE");
+
+    appendLog(`[${nowTime()}] [JAVA CORE] backend/java/AxonCore.java -> Execution pass complete`);
+    setStageState("JAVA CORE", "DONE");
+
+    const record = {
+      time: new Date().toISOString(),
+      task,
+      workerState,
+      status: "COMPLETED"
+    };
+    saveHistory(record);
+    appendLog(`[${nowTime()}] [SAVED] Run stored in local history (${getHistory().length} total runs).`);
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button, a");
+    if (!btn) return;
+    const txt = (btn.innerText || "").trim().toLowerCase();
+
+    if (
+      txt.includes("trigger agent loop") ||
+      txt.includes("run agent") ||
+      txt.includes("sync b2b payload") ||
+      txt.includes("verify java core") ||
+      txt.includes("full diagnostic")
+    ) {
       e.preventDefault();
-      showDetail();
+      runWorkflow(btn.innerText.trim());
+    } else if (txt === "reset") {
+      if (streamEl) {
+        streamEl.innerHTML = "";
+        appendLog(`[${nowTime()}] [READY] Axon pipeline standing by. Enter a task or hit "Run Agent".`);
+      }
     }
   });
-});
 
-// Agent pipeline runner (with optional local Python endpoint check on :8088)
-const runBtns = [
-  document.getElementById("runAgentBtn"),
-  document.getElementById("runAgentHeroBtn"),
-  document.getElementById("runAgentDrawerBtn")
-].filter(Boolean);
-const taskInput = document.getElementById("taskInput");
-const resetBtn = document.getElementById("resetBtn");
-const statusEl = document.getElementById("agentStatus");
-const logList = document.getElementById("logList");
-const flowCards = Array.from(document.querySelectorAll(".flow-card"));
-
-let timers = [];
-let running = false;
-
-function addLog(tag, text) {
-  const li = document.createElement("li");
-  li.innerHTML = `<span class="tag">[${tag}]</span>${text}`;
-  logList.appendChild(li);
-  logList.scrollTop = logList.scrollHeight;
-}
-
-function clearTimers() {
-  timers.forEach((id) => clearTimeout(id));
-  timers = [];
-}
-
-function resetFlow() {
-  clearTimers();
-  running = false;
-  flowCards.forEach((c) => c.classList.remove("active", "done"));
-  statusEl.textContent = "STANDBY";
-  logList.innerHTML = '<li><span class="tag">[RESET]</span> Pipeline reset. Ready to run.</li>';
-}
-
-async function pingPythonBackend(objective) {
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 600);
-    const res = await fetch("http://127.0.0.1:8088/task", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ task: objective }),
-      signal: controller.signal
+  if (taskInput) {
+    taskInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runWorkflow(taskInput.value);
+      }
     });
-    clearTimeout(timeoutId);
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
   }
-}
 
-async function runFlow(customTask) {
-  if (running) return;
-  closeDrawer();
-  const objective = (customTask || (taskInput && taskInput.value) || "Route B2B task across Python, PHP & Java").trim();
-  running = true;
-  clearTimers();
-  flowCards.forEach((c) => c.classList.remove("active", "done"));
-  statusEl.textContent = "RUNNING";
-  logList.innerHTML = "";
-  addLog("TASK", objective);
-
-  const pyLive = await pingPythonBackend(objective);
-
-  const stages = [
-    { i: 0, tag: "PLANNER", msg: "Task routed across Axon execution modules." },
-    {
-      i: 1,
-      tag: "PYTHON",
-      msg: pyLive && pyLive.reply
-        ? `Live backend/python/app.py replied: ${pyLive.reply}`
-        : "backend/python/app.py module ready (run on :8088 for live API)."
-    },
-    { i: 2, tag: "PHP", msg: "backend/php/api.php contract verified for payload exchange." },
-    { i: 3, tag: "JAVA", msg: "backend/java/AxonCore.java core service step verified." }
-  ];
-
-  stages.forEach((s, idx) => {
-    const t1 = idx * 720 + 180;
-    const t2 = t1 + 560;
-
-    timers.push(
-      setTimeout(() => {
-        flowCards.forEach((c) => c.classList.remove("active"));
-        flowCards[s.i].classList.add("active");
-        addLog(s.tag, s.msg);
-      }, t1)
-    );
-
-    timers.push(
-      setTimeout(() => {
-        flowCards[s.i].classList.remove("active");
-        flowCards[s.i].classList.add("done");
-      }, t2)
-    );
-  });
-
-  timers.push(
-    setTimeout(() => {
-      running = false;
-      statusEl.textContent = "COMPLETE";
-      addLog("AXON", "All stages finished cleanly.");
-    }, stages.length * 720 + 300)
-  );
-}
-
-runBtns.forEach((btn) => btn.addEventListener("click", () => runFlow()));
-if (taskInput) {
-  taskInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") runFlow();
-  });
-}
-document.querySelectorAll(".chip-btn[data-task]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    if (taskInput) taskInput.value = btn.dataset.task;
-    runFlow(btn.dataset.task);
-  });
-});
-if (resetBtn) resetBtn.addEventListener("click", resetFlow);
+  const prevRuns = getHistory();
+  if (prevRuns.length > 0) {
+    appendLog(`[${nowTime()}] [HISTORY] Loaded ${prevRuns.length} saved run(s). Last: "${prevRuns[0].task}"`);
+  }
+})();
